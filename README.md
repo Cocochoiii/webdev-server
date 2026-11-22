@@ -10,6 +10,7 @@ repository, [webdev-client](https://github.com/Cocochoiii/webdev-client).
 - `main` branch — first version of the server
 - `a5` branch — Assignment 5 (Chapter 5: RESTful web APIs with Express)
 - `a6` branch — Assignment 6 (Chapter 6: the data moves into MongoDB with Mongoose)
+- `project` branch — Final Project (Kambaz Quizzes: quizzes, questions, and graded attempts)
 
 ## What is in here
 
@@ -18,6 +19,8 @@ repository, [webdev-client](https://github.com/Cocochoiii/webdev-client).
 - `Lab5/` — the lab 5 routes: path parameters, query parameters, a remote object, and a remote array of todos
 - `Lab6/` — the lab 6 routes: the database connection status and a todos collection with every CRUD call
 - `Kambaz/Database/` — the JSON files I import into the `kambaz` database with Compass
+- `Kambaz/Quizzes` — a quiz embeds its questions; the DAO adds up the points
+- `Kambaz/Attempts` — grades a student's answers, counts attempts, and keeps the last one
 - `Kambaz/Users`, `Courses`, `Modules`, `Assignments`, `Enrollments` — a `schema.ts` that describes the documents, a `model.ts` that talks to the collection, a `dao.ts` that wraps the model calls, and a `routes.ts` that maps the URLs
 
 ## Routes
@@ -39,10 +42,15 @@ repository, [webdev-client](https://github.com/Cocochoiii/webdev-client).
 | `GET POST /api/courses/:courseId/modules`, `PUT DELETE /api/modules/:moduleId` | modules |
 | `GET POST /api/courses/:courseId/assignments`, `PUT DELETE /api/assignments/:assignmentId` | assignments |
 | `POST DELETE /api/users/:uid/courses/:cid`, `GET /api/courses/:cid/users` | enroll, unenroll, and the people in a course |
+| `GET POST /api/courses/:courseId/quizzes`, `GET PUT DELETE /api/quizzes/:quizId` | quizzes with their questions |
+| `GET POST /api/quizzes/:quizId/attempts`, `GET /api/users/current/attempts` | a student's graded attempts, limited by How Many Attempts |
+| `POST /api/quizzes/:quizId/preview` | grades answers for a faculty preview without saving |
 
 The data lives in the `kambaz` MongoDB database, so it survives a restart.
-Modules, assignments, and enrollments each keep a `course` or `user` id that
-points at the document they belong to.
+Modules, assignments, quizzes, and enrollments each keep a `course` or `user`
+id that points at the document they belong to. Questions are embedded inside
+their quiz. The server grades every attempt so the correct answers never have
+to be compared in the browser.
 
 ## Running it
 
