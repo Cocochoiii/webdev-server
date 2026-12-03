@@ -9,7 +9,7 @@ const attemptSchema = new mongoose.Schema(
     score: { type: Number, default: 0 },
     points: { type: Number, default: 0 },
     answers: [{ question: String, answer: String, correct: Boolean }],
-    submittedAt: { type: Date, default: Date.now },
+    submittedAt: Date,
   },
   { collection: "attempts" },
 );

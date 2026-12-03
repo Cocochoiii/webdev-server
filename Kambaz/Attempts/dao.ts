@@ -34,7 +34,7 @@ export default function AttemptsDao() {
     return model.find({ user: userId });
   }
   function createAttempt(attempt) {
-    return model.create({ ...attempt, _id: uuidv4() });
+    return model.create({ ...attempt, _id: uuidv4(), submittedAt: new Date() });
   }
   function deleteAttemptsForQuiz(quizId) {
     return model.deleteMany({ quiz: quizId });
